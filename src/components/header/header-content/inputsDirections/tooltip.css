@@ -1,0 +1,33 @@
+.tooltip {
+  position: absolute;
+  width: 150px;
+  border-radius: 4px;
+  white-space: nowrap;
+  z-index: 1000;
+  background: #e3e3e3;
+  padding: 5px 10px;
+  margin: 5px 0;
+  left: 5px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.tooltip__info {
+  color: #36613a;
+}
+
+.tooltip__city-name {
+  text-transform: uppercase;
+  color: #000000;
+  cursor: pointer;
+  width: 100%;
+}
+
+.tooltip__city-name:hover {
+  width: 150px;
+  text-transform: uppercase;
+  color: white;
+  background-color: #000000;
+  cursor: pointer;
+}

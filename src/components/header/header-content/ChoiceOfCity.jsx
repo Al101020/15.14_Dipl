@@ -7,10 +7,7 @@ const ChoiceOfCity = (props) => {
     return (
       <div className='choice-of-city'>
         {arr.map((item, idA) => (
-          <>
-            <div>{idA}</div>
-            <div>{item.name}</div>
-          </>
+            <div key={idA}>{item.name}</div>
         ))}
       </div>
     );

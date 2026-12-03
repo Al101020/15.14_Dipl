@@ -1,57 +1,78 @@
-import { useEffect, useState } from 'react';
+import './trainSearchForm.css';
 
-// import InputWhere from './inputDirections/InputWhere';
-// import InputWhereFrom from './inputDirections/InputWhereFrom';
+import { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+
 import InputsDirection1 from './inputsDirections/InputsDirection1';
 import InputsDirection2 from './inputsDirections/InputsDirection2';
 
 import InputDateWhere from './inputData/InputDateWhere';
 import InputDateWhereFrom from './inputData/InputDateWhereFrom';
 
-import './trainSearchForm.css';
+import FetchCity from '../../../api/FetchCity';
+import FetchDirection from '../../../api/FetchDirection';
 
-import { useDispatch, useSelector } from 'react-redux';
-// import { clearError, citiesArr } from '../../../reducer/citiesSlice';
-import fetchCity from '../../../api/fetchCity';
-
-//
-import ChoiceOfCity from './ChoiceOfCity';
-//
+import { useNavigate } from 'react-router-dom';
 
 const TrainSearchForm = () => {
-
+  const { cities } = useSelector((state) => state.cities);  // console.log(cities);
+  const { objCity1 } = useSelector((state) => state.objCity1);  // console.log(city1); // undefined
+  const { objCity2 } = useSelector((state) => state.objCity2);  // console.log(city2); // undefined
+  const { direction } = useSelector((state) => state.direction);
+  
   const dispatch = useDispatch();
 
-  const { cities } = useSelector((state) => state.cities);
+  const navigate = useNavigate();
 
+  // Инпуты
   const [inputWhereFrom__value, setInputWhereFrom__value] = useState('');
   const [inputWhere__value, setInputWhere__value] = useState('');
-
-  // - Работат, но dispatch
+  
+  // Объект выбраного города
   useEffect(() => {
-    
+    if (objCity1 === null) {
+      return;
+    }
+    console.log(objCity1);
+  }, [objCity1]);
+
+  useEffect(() => {
+    if (objCity2 === null) {
+      return;
+    }
+    console.log(objCity2);
+  }, [objCity2]);
+
+  // - direction
+  useEffect(() => { 
+  }, [direction]);
+
+  // inputWhere__value - Работат
+  useEffect(() => {    // console.log(inputWhereFrom__value);
     if (inputWhereFrom__value === '' || inputWhereFrom__value.length === 0) {
       return;
-    }    // console.log(inputWhereFrom__value);
-    
-    dispatch(fetchCity(inputWhereFrom__value));
+    }; 
+    dispatch(FetchCity(inputWhereFrom__value));
   }, [inputWhereFrom__value]);
 
   useEffect(() => {
-    console.log(inputWhere__value);
+    if (inputWhere__value === '' || inputWhere__value.length === 0) {
+      return;
+    }    
+    dispatch(FetchCity(inputWhere__value));
   }, [inputWhere__value]);
-  
+
   const [inputDateWhereFrom__value, setInputDateWhereFrom__value] = useState('');
   const [inputDateWhere__value, setInputDateWhere__value] = useState('');
 
-  // - Работат
-  useEffect(() => {
-    console.log(inputDateWhereFrom__value);
-  }, [inputDateWhereFrom__value]); 
+  // // - Работат
+  // useEffect(() => {
+  //   console.log(inputDateWhereFrom__value);
+  // }, [inputDateWhereFrom__value]); 
   
-  useEffect(() => {
-    console.log(inputDateWhere__value);
-  }, [inputDateWhere__value]);
+  // useEffect(() => {
+  //   console.log(inputDateWhere__value);
+  // }, [inputDateWhere__value]);
 
   //
   // const stateCities = useSelector((state) => state.cities);
@@ -62,7 +83,20 @@ const TrainSearchForm = () => {
   
   const handleOnSubmit = (e) => {
     e.preventDefault();
-    console.log(e.target);
+
+    const objDirection = {
+      nameCityFrom: objCity1.nameCity,
+      idCityFrom: objCity1.idCity,
+      nameCityTo: objCity2.nameCity,
+      idCityTo: objCity2.idCity,
+      DateFrom: inputDateWhereFrom__value, // inputDateWhereFrom__value
+      DateTo: inputDateWhere__value, // inputDateWhere__value
+    }    // console.log(objDirection);    // console.log(objDirection.DateTo);
+
+        // Теперь нужно сделать запрос fetch
+    dispatch(FetchDirection(objDirection));
+    
+    navigate('/ChoiceOfTrain'); // Переходим на страницу
   };
 
   return (
@@ -75,29 +109,21 @@ const TrainSearchForm = () => {
               setInputWhereFrom={setInputWhereFrom__value} 
               inputWhereFrom={inputWhereFrom__value}
               cities={cities}
+              // objCity1={objCity1}
              />
-            <div className='changeDirections'></div>
             <InputsDirection2 
-              setInputWhereFrom={setInputWhereFrom__value} 
-              inputWhereFrom={inputWhereFrom__value}
+              setInputWhere={setInputWhere__value} 
+              inputWhere={inputWhere__value}
               cities={cities}
              />
           </div>
-          {/* <br /> */}
-          {/* <input className='input__directions'>
-            <InputWhereFrom 
-              setInputWhereFrom={setInputWhereFrom__value} 
-              inputWhereFrom={inputWhereFrom__value}
-              cities={cities} />
-            <ChoiceOfCity props={cities} />
-            <InputWhere where={setInputWhere__value} />
-          </input> */}
         </div>
         <div className='dates-of-the-directions'>
-          <label className='title-form'>Дата<br />
+          <h4 className='title-form'>Дата</h4>
+          <div className='inputs__dates'>
             <InputDateWhereFrom DateWhereFrom={setInputDateWhereFrom__value} />
             <InputDateWhere DateWhere={setInputDateWhere__value} />
-          </label>
+          </div>
         </div>
         
         <button type="submit" className='btn_search-form'>

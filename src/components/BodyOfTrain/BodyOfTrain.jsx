@@ -16,6 +16,23 @@ const BodyOfTrain = () => {    // console.log('kbivuyvtuc');
             <p>Дата возвращения</p>
             <input type='date' />
           </div>
+          <div className='selection-panel-place'>
+            <div>Купе</div><div></div><div></div>
+            <div>Плацкарт</div><div></div><div></div>
+            <div>Сидячий</div><div></div><div></div>
+            <div>Люкс</div><div></div><div></div>
+            <div>WiFi</div><div></div><div></div>
+            <div>Экспресс</div><div></div><div></div>
+          </div>
+          <div className='selection-panel-cost'>
+            <div>Стоимость</div><div></div><div></div>
+          </div>
+          <div className='selection-panel-there'>
+            <div>Туда</div><div></div><div></div>
+          </div>
+          <div className='selection-panel-back'>
+            <div>Обратно</div><div></div><div></div>
+          </div>
         </div>
       </div>
       <div className='right-side'>

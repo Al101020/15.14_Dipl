@@ -33,14 +33,14 @@ const TrainSearchForm = () => {
     if (objCity1 === null) {
       return;
     }
-    console.log(objCity1);
+    // console.log(objCity1);
   }, [objCity1]);
 
   useEffect(() => {
     if (objCity2 === null) {
       return;
     }
-    console.log(objCity2);
+    // console.log(objCity2);
   }, [objCity2]);
 
   // - direction

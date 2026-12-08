@@ -3,44 +3,20 @@ import {  useDispatch } from 'react-redux'; // , useSelector
 import { cityAdd } from '../../../../reducer/city1Slice';
 
 import Input from './Input/Input';
-import Tooltip from './Tooltip';   // import Tooltip from './tooltip';
-// import Loading from '../../../Loading/Loading';
+import Tooltip from './Tooltip';
 
 let obj1;
 
 const InputsDirection1 = (props) => {   // console.log(props);
-
-    //
-    
-    // console.log(isLoading);
-    // console.log(status);
-    // console.log(isError);
-    // console.log(error);
-  
-    // useEffect(() => { 
-    //   console.log(isLoading);
-    // }, [isLoading]);
-    // useEffect(() => { 
-    //   console.log(status);
-    // }, [status]);
-    // useEffect(() => { 
-    //   console.log(isError);
-    // }, [isError]);
-    // useEffect(() => { 
-    //   console.log(error);
-    // }, [error]);
-
-    // console.log(Loading);
-    //
-  
-
-
 
   const dispatch = useDispatch();
 
   const [showTooltip, setShowTooltip] = useState(false);
   
   const setInputWhereFrom__value = props.setInputWhereFrom;
+  
+  const inputWhereFrom = props.inputWhereFrom;
+ 
   const cities = props.cities;
 
   const handleChangeWhere = (e) => {    // console.log('handleChangeWhere');
@@ -85,11 +61,11 @@ const InputsDirection1 = (props) => {   // console.log(props);
   
   return (
     <div className='div-input__direction' style={{ position: 'relative' }}>
-      {/* <Loading /> */}
       <Input props={props1} />
       { showTooltip && <Tooltip 
         cities={cities}
         onClickA={onClickA}
+        inputWhereFrom={inputWhereFrom}
       /> }
     </div>
   );

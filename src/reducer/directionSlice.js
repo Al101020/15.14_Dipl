@@ -6,6 +6,14 @@ import fetchDirection from '../api/fetchDirection';
 
 const initialState = {
   direction: [],
+  cities: {
+    from: null,
+    to: null,
+  },
+  dates: {
+    from: '',
+    to: ''
+  },
   isLoading: false,
   isError: false,
   error: '',
@@ -21,9 +29,22 @@ const directionSlice = createSlice({
     },
     directionArr: (state, action) => {
       state.direction = action.payload;
-      console.log(action.payload);
     },
     reset: () => initialState,
+    
+    cityFrom: (state, action) => {
+      state.cities.from = action.payload;
+    },
+    cityTo: (state, action) => {
+      state.cities.to = action.payload;
+    },
+    
+    dateFrom: (state, action) => {
+      state.dates.from = action.payload;
+    },
+    dateTo: (state, action) => {
+      state.dates.to = action.payload;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -53,4 +74,5 @@ const directionSlice = createSlice({
 });
 
 export const { clearError, directionArr, reset } = directionSlice.actions;
+export const { dateFrom, dateTo} = directionSlice.actions;
 export default directionSlice.reducer;

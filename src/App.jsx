@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router-dom';
 import HomePage from './pages/HomePage';
-import ChoiceOfTrain from './pages/choiceOfTrain';
+// import ChoiceOfTrain from './pages/choiceOfTrain';
+import ChoiceOfTrain from './pages/ChoiceOfTrain';
 import './App.css';
 
 export const App = () => {

@@ -7,6 +7,8 @@ import { BrowserRouter } from 'react-router-dom';
 import { App } from './App';
 import appStore from './app/store';
 
+// const basename = '/15.14-Diplom/';
+// console.log(basename);
 // console.log(appStore); // фигня
 appStore.getState();
 
@@ -18,7 +20,8 @@ if (container) {
   root.render(
     <StrictMode>
       <Provider store={appStore}>
-        <BrowserRouter>
+        {/* <BrowserRouter> */}
+        <BrowserRouter basename='/15.14-Diplom/'>
           <App />
         </BrowserRouter>
       </Provider>

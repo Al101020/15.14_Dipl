@@ -55,7 +55,18 @@
 }
 
 .time-train {
+  display: flex;
   width: 100%;
+  padding: 10px;
+}
+
+.station {
+  color: grey;
+  font-size: 10px;
+}
+
+.direction-indicator {
+  margin: 15px 10px 0 10px;
 }
 
 .price-train {

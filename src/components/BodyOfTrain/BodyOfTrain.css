@@ -88,3 +88,7 @@
 .price-train-line {
   display: flex;
 }
+
+.price-train-line {
+  margin: 10px 0;
+}

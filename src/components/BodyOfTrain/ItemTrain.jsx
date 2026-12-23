@@ -41,32 +41,32 @@ const ItemTrain = (props) => {//   console.log(props);
             </div>
             <div className='price-train'>
               {item.departure.available_seats_info.first && 
-                <p className='price-train-line'>
+                <div className='price-train-line'>
                   <div>Сидячий</div>
                   <div> - </div>
                   <div>{item.departure.available_seats_info.first}</div>
-                </p>
+                </div>
               }
               {item.departure.available_seats_info.second && 
-                <p className='price-train-line'>
+                <div className='price-train-line'>
                   <div>Плацкарт</div>
                   <div> - </div>
                   <div>{item.departure.available_seats_info.second}</div>
-                </p>
+                </div>
               }
               {item.departure.available_seats_info.third && 
-                <p className='price-train-line'>
+                <div className='price-train-line'>
                   <div>Купе</div>
                   <div> - </div>
                   <div>{item.departure.available_seats_info.third}</div>
-                </p>
+                </div>
               }
               {item.departure.available_seats_info.fourth && 
-                <p className='price-train-line'>
+                <div className='price-train-line'>
                   <div>Люкс</div>
                   <div> - </div>
                   <div>{item.departure.available_seats_info.fourth}</div>
-                </p>
+                </div>
               }            
               <button>Выбрать места</button>
             </div>

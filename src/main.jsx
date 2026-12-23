@@ -21,7 +21,7 @@ if (container) {
     <StrictMode>
       <Provider store={appStore}>
         {/* <BrowserRouter> */}
-        <BrowserRouter basename='/15.14-Diplom/'>
+        <BrowserRouter basename='/15.14-Dipl/'>
           <App />
         </BrowserRouter>
       </Provider>

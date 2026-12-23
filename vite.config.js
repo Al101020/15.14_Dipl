@@ -3,5 +3,5 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  base: '/15.14-Diplom/',
+  base: '/15.14-Dipl/',
 });

@@ -4,6 +4,9 @@ import Logo from '../../logo/Logo';
 import Menu from '../menu/Menu';
 import TrainSearchForm from '../header-content/TrainSearchForm';
 
+// import Step1 from '../components/step/Step1';
+import Step1 from '../../step/Step1';
+
 //Header-OfTrain
 const Header_OfTrain = () => {  // console.log(store.getState());
   return (
@@ -13,6 +16,7 @@ const Header_OfTrain = () => {  // console.log(store.getState());
       </div>
       <Menu />
       <TrainSearchForm />
+      <Step1 />
     </header>
   );
 };

@@ -103,3 +103,25 @@
 .price-train-line {
   margin: 10px 0;
 }
+
+.orange {
+  color: orange;
+}
+
+/* Кнопка выбрать билеты */
+.btn-choose-seats {
+  background-color: gold;
+  border: none;
+  border-radius: 3px;
+  padding: 5px;
+  color: rgb(6, 4, 0);
+}
+
+.btn-choose-seats:hover {
+  background-color: orange;
+  border: none;
+  border-radius: 3px;
+  padding: 5px;
+}
+
+/*  */

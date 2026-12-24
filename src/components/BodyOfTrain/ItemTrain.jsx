@@ -1,11 +1,17 @@
+import { useNavigate } from 'react-router-dom';
 import moment from 'moment';
 
+import { useDispatch } from 'react-redux'; // , useSelector
+import { selectedTrain, reset } from '../../reducer/trainSlice';
+
 import train from '../../assets/train.svg'; // import logo from '../../assets/logo.svg';
-import TimeTrain from './TimeTrain';
+// import TimeTrain from './TimeTrain';
+
 const ItemTrain = (props) => {//   console.log(props);
-  
-  const items = props.items;
-  // console.log(items);
+  const navigate = useNavigate();  
+  const items = props.items;  // console.log(items);
+
+  const dispatch = useDispatch();
 
   return (
     <>
@@ -13,17 +19,26 @@ const ItemTrain = (props) => {//   console.log(props);
         const datetimeFrom = item.departure.from.datetime;
         const datetimeFrom1000 = datetimeFrom * 1000;        // console.log(datetimeFrom1000);
         const dateFrom = new Date(datetimeFrom1000);        // console.log(dateFrom);
-        const timeFrom1 = `${dateFrom.getHours()}:${dateFrom.getMinutes()}`;// console.log(timeFrom);
         
         const timeMomentFromMck = moment(dateFrom).utcOffset(3);
         const timeFrom = timeMomentFromMck.format('HH:mm');
-        // console.log(time24Hour);
 
         const datetimeTo = item.departure.to.datetime;
         const datetimeTo1000 = datetimeTo * 1000;        // console.log(datetimeFrom1000);
         const dateTo = new Date(datetimeTo1000);
         const timeMomentToMck = moment(dateTo).utcOffset(3);
         const timeTo = timeMomentToMck.format('HH:mm');
+        
+        const button = (e) => {
+          const idTrain = item.departure.train._id;// id из полученной порции
+          // console.log('Кнопка выбрать места, в поезде с id(' + idTrain + ')');
+          const parentTrain = e.target.closest('.item-train');
+          // console.log(parentTrain); // Родительский тег поезда
+          
+          dispatch(selectedTrain(item));
+          navigate('/SeatSelection');
+        };
+        
 
         return (
           <div className='item-train' key={index}>
@@ -53,31 +68,31 @@ const ItemTrain = (props) => {//   console.log(props);
                 <div className='price-train-line'>
                   <div>Сидячий</div>
                   <div> - </div>
-                  <div>{item.departure.available_seats_info.first}</div>
+                  <div className='orange'>{item.departure.available_seats_info.first}</div>
                 </div>
               }
               {item.departure.available_seats_info.second && 
                 <div className='price-train-line'>
                   <div>Плацкарт</div>
                   <div> - </div>
-                  <div>{item.departure.available_seats_info.second}</div>
+                  <div className='orange'>{item.departure.available_seats_info.second}</div>
                 </div>
               }
               {item.departure.available_seats_info.third && 
                 <div className='price-train-line'>
                   <div>Купе</div>
                   <div> - </div>
-                  <div>{item.departure.available_seats_info.third}</div>
+                  <div className='orange'>{item.departure.available_seats_info.third}</div>
                 </div>
               }
               {item.departure.available_seats_info.fourth && 
                 <div className='price-train-line'>
                   <div>Люкс</div>
                   <div> - </div>
-                  <div>{item.departure.available_seats_info.fourth}</div>
+                  <div className='orange'>{item.departure.available_seats_info.fourth}</div>
                 </div>
               }            
-              <button>Выбрать места</button>
+              <button className='btn-choose-seats' onClick={button}>Выбрать места</button>
             </div>
           </div>
         );

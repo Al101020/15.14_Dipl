@@ -8,13 +8,10 @@ import ScrollToSection from '../components/header/menu/ScrollToSection';
 
 const HomePage = () => {
   const location = useLocation();
-  // const url = window.location.href;
-  // console.log(url);
   const hash = window.location.hash;
 
   if (hash) {
-    const id = hash.replace(/^#/, '');
-    // console.log(id);
+    const id = hash.replace(/^#/, '');    // console.log(id);
     ScrollToSection(location, id);
   }
 

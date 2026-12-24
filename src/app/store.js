@@ -4,6 +4,7 @@ import citiesReducer2 from '../reducer/citiesSlice2';
 import directionReducer from '../reducer/directionSlice';
 import city1Reducer from '../reducer/city1Slice';
 import city2Reducer from '../reducer/city2Slice';
+import trainReduser from '../reducer/trainSlice';
 
 const store = configureStore({
   reducer: {
@@ -13,6 +14,7 @@ const store = configureStore({
     direction: directionReducer,
     objCity1: city1Reducer,
     objCity2: city2Reducer,
+    train: trainReduser,
   },
 });
 

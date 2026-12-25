@@ -1,0 +1,71 @@
+
+
+.right-side__seat-selection {
+  width: 100%;
+  /* margin: 5px;
+  padding: 10px; */
+  
+}
+
+.div-seat-selection {
+  width: 100%;
+  min-height: 100px;
+  margin-top: 20px;
+  background-color: white;
+  border: solid 1px grey;
+}
+
+.div-choose-another-train {
+  margin: 10px 10px;
+  display: flex;
+  /* margin: 5px; */
+  /* width: 100%; */
+  /* height: 25px; */
+  /* border: solid 1px grey; */
+}
+
+/* Arrow - стрелка */
+.div-arrow {
+  display: flex;
+  width: 40px;
+  height: 30px;
+  background-color: #ffa800;
+  border-radius: 3px;
+}
+
+.arrow {
+  color: white;
+  margin: auto;
+  font-size: 18px;
+}
+
+.btn-choose-another-train {
+  height: 30px;
+  line-height: 30px;
+  margin: 0 0 0 10px;
+  padding: 0 10px;
+  color: black;
+  border: solid 1px grey;
+  border-radius: 3px;
+  /* justify-content: center; */
+}
+
+.btn-choose-another-train:hover {
+  height: 30px;
+  line-height: 30px;
+  margin: 0 0 0 10px;
+  padding: 0 10px;
+  color: black;
+  border: solid 1px grey;
+  border-radius: 3px;
+  background-color: grey;
+}
+
+.div-seat-selection-train {  /* width: 100px; */
+  height: 50px;
+  background-color: #e4e0e9;
+}
+
+.train-ss {
+  padding: 10px 0 0 10px;
+}

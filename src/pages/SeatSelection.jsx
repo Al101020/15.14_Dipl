@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 
 import Header_OfTrain from '../components/header/Header_OfTrain/Header_OfTrain';
 // import BodyOfTrain from '../components/BodyOfTrain/BodyOfTrain';
+import BodySeatSelection from '../components/bodySeatSelection/BodySeatSelection';
 import Footer from '../components/Footer/Footer';
 
 import ScrollToSection from '../components/header/menu/ScrollToSection';
@@ -30,6 +31,7 @@ const SeatSelection = () => {
     <>
       <Header_OfTrain />
       {/* <BodyOfTrain /> */}
+      <BodySeatSelection />
       <Footer />
     </>
   );

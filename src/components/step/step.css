@@ -6,9 +6,24 @@
 }
 
 .step-1 {
-  width: 100%;
-  height: 30px;
   background-image: url('../../assets/1step.png');
+}
+
+.step-2 {
+  background-image: url('../../assets/2step.png');
+}
+
+.step-3 {
+  background-image: url('../../assets/3step.png');
+}
+
+.step-4 {
+  background-image: url('../../assets/4step.png');
+}
+
+.step-1, .step-2, .step-3, .step-4 {
+  width: 100%;
+  height: 30px;  /* background-image: url('../../assets/1step.png'); */
   background-size: contain;  /* background-size: cover; */
   background-position: 50%;
   background-repeat: no-repeat;

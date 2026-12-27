@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import moment from 'moment';
 
 import { useDispatch } from 'react-redux'; // , useSelector
-import { selectedTrain, reset } from '../../reducer/trainSlice';
+import { selectedTrain } from '../../reducer/trainSlice'; // , reset
 
 import train from '../../assets/train.svg'; // import logo from '../../assets/logo.svg';
 // import TimeTrain from './TimeTrain';
@@ -29,10 +29,10 @@ const ItemTrain = (props) => {//   console.log(props);
         const timeMomentToMck = moment(dateTo).utcOffset(3);
         const timeTo = timeMomentToMck.format('HH:mm');
         
-        const button = (e) => {
-          const idTrain = item.departure.train._id;// id из полученной порции
-          // console.log('Кнопка выбрать места, в поезде с id(' + idTrain + ')');
-          const parentTrain = e.target.closest('.item-train');
+        const button = () => { // e
+          // const idTrain = item.departure.train._id;// id из полученной порции
+          // // console.log('Кнопка выбрать места, в поезде с id(' + idTrain + ')');
+          // const parentTrain = e.target.closest('.item-train');
           // console.log(parentTrain); // Родительский тег поезда
           
           dispatch(selectedTrain(item));

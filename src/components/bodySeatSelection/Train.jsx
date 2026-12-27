@@ -1,5 +1,4 @@
-import train from '../../assets/train.svg';
-// import train from '../../assets/train.svg';
+// import train from '../../assets/train.svg';// import train from '../../assets/train.svg';
 
 // import TimeTrain from './TimeTrain';
 

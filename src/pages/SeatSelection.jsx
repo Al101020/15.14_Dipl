@@ -10,7 +10,7 @@ import ScrollToSection from '../components/header/menu/ScrollToSection';
 
 const SeatSelection = () => {
   const { direction } = useSelector((state) => state.direction);
-  // console.log(direction.items); // все поезда
+  console.log(direction.items); // все поезда
   // const train = direction.items.find(item => item.id === 2);
 
   const { selectedTrain } =  useSelector((state) => state.train);//
